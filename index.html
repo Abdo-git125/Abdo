@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>كل سنه وانت طيب يا عبدالرحمن</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f8cfd4;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      direction: rtl;
+    }
+
+    .cake {
+      position: relative;
+      width: 150px;
+      height: 100px;
+      background: #7b4b3a;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .cake::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      left: 25px;
+      width: 100px;
+      height: 30px;
+      background: #fff;
+      border-radius: 5px;
+    }
+
+    .candle {
+      position: absolute;
+      top: -60px;
+      left: 65px;
+      width: 20px;
+      height: 50px;
+      background: #ffcc00;
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 2px;
+      width: 16px;
+      height: 20px;
+      background: orange;
+      border-radius: 50%;
+      animation: flicker 0.3s infinite;
+    }
+
+    @keyframes flicker {
+      0%   { transform: scale(1); opacity: 1; }
+      50%  { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      position: absolute;
+      top: 70%;
+      font-size: 3em;
+      font-weight: 700;
+      color: #d2155e;
+      text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ded2d2;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="cake">
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+  <h1>كل سنه وانت طيب 🎉</h1>
+
+  <script>
+    // عمل كونفيتي عشوائي
+    for (let i = 0; i < 40; i++) {
+      let confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.background = hsl(${Math.random() * 360}, 70%, 60%);
+      confetti.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(confetti);
+    }
+  </script>
+</body>
+</html>
